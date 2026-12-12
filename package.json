@@ -1,0 +1,8 @@
+{
+  "name": "portfolio-template",
+  "private": true,
+  "description": "Portfolio template: static site plus one optional Vercel function (api/chat.js) for the chat bot.",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  }
+}

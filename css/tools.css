@@ -1,0 +1,139 @@
+/* The four tools, shown in their own look: colours, type and shapes taken from the real apps. Sample data only. */
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../assets/fonts/geist.woff2") format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../assets/fonts/geist-mono.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/instrument-serif.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("../assets/fonts/instrument-serif-italic.woff2") format("woff2"); }
+
+.ui-win[class*="th-"] { font-family: "Geist", var(--font); font-stretch: 100%; }
+.ui-win[class*="th-"] * { font-stretch: 100% !important; }
+.ui-win[class*="th-"] .ui-num, .ui-win[class*="th-"] .mono { font-family: "Geist Mono", ui-monospace, monospace; }
+.ui-win[class*="th-"] .ui-h { font-weight: 650; letter-spacing: -.02em; }
+.ui-win[class*="th-"] .ui-h2 { font-weight: 650; letter-spacing: -.025em; }
+.ui-win[class*="th-"] .ui-kick, .ui-win[class*="th-"] .ui-ct { letter-spacing: .08em; }
+.ui-brand .lg-cc { position: relative; background: none !important; }
+.ui-brand svg { display: block; }
+
+/* ---------- Ops Tracker: near-black, orange ---------- */
+.ui-win.th-lt, body.dark .ui-win.th-lt {
+  --ub: #0b0b0d; --us: #141417; --uf: #f2f2f4; --ug: #a1a1aa; --ul: rgba(255, 255, 255, .08); --ul2: rgba(255, 255, 255, .15);
+  --ur: #f87171; --urb: rgba(248, 113, 113, .13); --uw: #fbbf24; --uwb: rgba(251, 191, 36, .14); --ugo: #34d399;
+  --accent: #ff7c33; --uaf: #160a03;
+  border-radius: 16px; box-shadow: 0 70px 120px -60px rgba(255, 124, 51, .28), 0 0 0 1px rgba(255, 255, 255, .15);
+}
+.th-lt .ui-bar { background: #0b0b0d; }
+.th-lt .ui-url { background: #141417; }
+.ui-win.side.th-lt .ui-nav { background: #0b0b0d; }
+.ui-win.side.th-lt .ui-nav button { border-radius: 9px; }
+.ui-win.side.th-lt .ui-nav button:hover { background: #1c1c21; transform: translateX(2px); }
+.ui-win.side.th-lt .ui-nav button.on { background: rgba(255, 124, 51, .12); box-shadow: inset 0 0 0 1px rgba(255, 124, 51, .38); color: #f2f2f4; }
+.th-lt .ui-brand i { border-radius: 9px; background: linear-gradient(135deg, #ff7c33, #f2541b); color: #160a03; }
+.th-lt .ui-main { background-color: #0b0b0d; background-image: radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px); background-size: 22px 22px; }
+.th-lt .ui-main::before { content: ""; position: absolute; left: -10%; top: -14%; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 124, 51, .16), transparent 70%); pointer-events: none; }
+.th-lt .ui-main > * { position: relative; }
+.th-lt .ui-sample { color: #ff7c33; }
+
+/* ---------- Ops Academy (ops crash course): soft white, indigo ---------- */
+.ui-win.th-cc, body.dark .ui-win.th-cc {
+  --ub: #ffffff; --us: #f4f5fb; --uf: #151837; --ug: #636892; --ul: #e2e5f1; --ul2: #cfd3e6;
+  --ur: #b4430c; --urb: #fff1e7; --uw: #b4430c; --uwb: #fff1e7; --ugo: #0f766e;
+  --accent: #4f46e5; --uaf: #fff;
+  border-radius: 14px; color: #151837; box-shadow: 0 70px 120px -60px rgba(67, 56, 202, .3), 0 0 0 1px #e2e5f1;
+}
+.th-cc .ui-bar { background: #fff; }
+.th-cc .ui-main { background: #f4f5fb; }
+.ui-win.tnav.th-cc .ui-nav { background: #fff; align-items: center; }
+.ui-win.tnav.th-cc .ui-nav button { border-radius: 9px; }
+.ui-win.tnav.th-cc .ui-nav button.on { background: #eef0ff; color: #4338ca; box-shadow: inset 0 0 0 1px #c9ccff; }
+.th-cc .ui-sample { color: #4338ca; }
+
+/* ---------- Careers Board (job portal): warm paper, ember, serif accents ---------- */
+.ui-win.th-jp, body.dark .ui-win.th-jp.lite {
+  --ub: #f7f5f0; --us: #efece4; --uf: #15130f; --ug: #7b766c; --ul: rgba(28, 24, 18, .08); --ul2: rgba(28, 24, 18, .14);
+  --ur: #b9400f; --urb: rgba(232, 85, 30, .09); --uw: #9a6408; --uwb: rgba(242, 165, 65, .16); --ugo: #16a34a;
+  --accent: #e8551e; --uaf: #fff;
+  border-radius: 22px; box-shadow: 0 40px 120px -30px rgba(28, 24, 18, .4), 0 0 0 1px rgba(28, 24, 18, .08);
+}
+body.dark .ui-win.th-jp:not(.lite) {
+  --ub: #08080a; --us: #0e0e11; --uf: #f5f3ee; --ug: #86827a; --ul: rgba(255, 255, 255, .07); --ul2: rgba(255, 255, 255, .13);
+  --ur: #ff9563; --urb: rgba(255, 107, 44, .12); --uw: #ffb35c; --uwb: rgba(255, 179, 92, .12); --ugo: #4ade80;
+  --accent: #ff6b2c;
+  box-shadow: 0 40px 120px -30px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 255, 255, .07);
+}
+.th-jp .ui-main { background:
+  radial-gradient(40% 50% at 18% 0%, color-mix(in srgb, #ff7a3d 22%, transparent), transparent 70%),
+  radial-gradient(36% 46% at 86% 4%, color-mix(in srgb, #ffbe6e 26%, transparent), transparent 70%),
+  var(--ub); }
+.th-jp .ui-h, .th-jp .ui-h2 { font-weight: 500; letter-spacing: -.045em; }
+.th-jp .ui-h em, .th-jp .ui-h2 em, .th-jp .serif { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -.01em; color: var(--accent); }
+.ui-win.tnav.th-jp .ui-nav { justify-content: flex-start; align-items: center; }
+.ui-win.tnav.th-jp .ui-nav button { border-radius: 999px; }
+.th-jp .ui-btn, .th-jp .ui-seg, .th-jp .ui-seg button, .th-jp input { border-radius: 999px; }
+.th-jp .ui-brand i { border-radius: 9px; background: radial-gradient(120% 120% at 20% 10%, #ffb072 0%, var(--accent) 45%, #a8330a 100%); font: italic 400 17px/1 "Instrument Serif", serif; padding-bottom: 2px; }
+.th-jp .ui-brand { font: 400 19px/1 "Instrument Serif", serif; letter-spacing: -.01em; }
+
+/* ---------- RoomDesk (room booking): deep green, cream, serif ---------- */
+.ui-win.th-bk, body.dark .ui-win.th-bk {
+  --ub: #0e1511; --us: #131c16; --uf: #ede7d6; --ug: #a2ab9e; --ul: rgba(237, 231, 214, .09); --ul2: rgba(237, 231, 214, .17);
+  --ur: #e8826f; --urb: rgba(232, 130, 111, .13); --uw: #e6c26b; --uwb: rgba(230, 194, 107, .13); --ugo: #86d3a1;
+  --accent: #ede7d6; --uaf: #0e1511;
+  border-radius: 18px; box-shadow: 0 70px 120px -60px rgba(10, 30, 18, .55), 0 0 0 1px rgba(237, 231, 214, .12);
+}
+.th-bk .ui-bar { background: #0e1511; }
+.th-bk .ui-main { background: radial-gradient(60% 50% at 80% 0%, rgba(134, 211, 161, .08), transparent 70%), #0e1511; }
+.th-bk .ui-h, .th-bk .ui-h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -.01em; font-size: 26px; line-height: 1; }
+.th-bk .ui-h2 { font-size: 30px; }
+.th-bk .ui-h em, .th-bk .ui-h2 em { font-style: italic; }
+.ui-win.tnav.th-bk .ui-nav { align-items: center; }
+.ui-win.tnav.th-bk .ui-nav button { border-radius: 999px; }
+.ui-win.tnav.th-bk .ui-nav button.on { background: #ede7d6; color: #0e1511; }
+.th-bk .ui-btn { border-radius: 999px; }
+.th-bk .ui-sample { color: #86d3a1; }
+
+/* brand marks for the top-nav tools */
+.ui-tb { display: flex; align-items: center; gap: 8px; margin: 0 14px 0 2px; font-weight: 650; font-size: 13px; white-space: nowrap; color: var(--uf); }
+.ui-tb i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 8px; font-style: normal; flex: none; }
+.th-cc .ui-tb { font-weight: 700; letter-spacing: -.01em; }
+.th-jp .ui-tb { font: 400 19px/1 "Instrument Serif", serif; letter-spacing: -.01em; font-weight: 400; }
+.th-jp .ui-tb i { color: #fff; font: italic 400 16px/1 "Instrument Serif", serif; padding-bottom: 2px; background: radial-gradient(120% 120% at 20% 10%, #ffb072 0%, var(--accent) 45%, #a8330a 100%); box-shadow: inset 0 1px #fff6, 0 6px 16px -6px #e8551eb3; }
+.th-bk .ui-tb { font: italic 400 20px/1 "Instrument Serif", serif; letter-spacing: -.01em; }
+.th-bk .ui-tb i { border-radius: 50%; background: #ede7d6; color: #0e1511; font: 600 12px/1 "Geist", sans-serif; }
+@media (max-width: 860px) { .ui-tb span { display: none; } .ui-tb { margin-right: 6px; } }
+
+/* Careers Board details: soft white cards, pastel logo tiles, pill search */
+.th-jp .ui-job { border-radius: 22px; padding: 18px; background: #fff; box-shadow: 0 1px 2px rgba(28, 24, 18, .05), inset 0 0 0 1px rgba(28, 24, 18, .08); transition: transform .6s cubic-bezier(.22, 1, .36, 1), box-shadow .6s cubic-bezier(.22, 1, .36, 1); }
+.th-jp .ui-job:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(28, 24, 18, .04), 0 24px 60px -20px rgba(28, 24, 18, .24), inset 0 0 0 1px rgba(28, 24, 18, .08); }
+.th-jp .ui-job h6 { font-weight: 500; font-size: 15px; letter-spacing: -.025em; }
+.th-jp .ui-search { border-radius: 999px; padding: 6px 6px 6px 20px; background: rgba(255, 255, 255, .82); box-shadow: 0 2px 4px rgba(28, 24, 18, .04), 0 24px 60px -20px rgba(28, 24, 18, .24), inset 0 0 0 1px rgba(28, 24, 18, .14); }
+.th-jp .ui-search span { border-radius: 6px; background: none; box-shadow: inset 0 0 0 1px rgba(28, 24, 18, .14); }
+.th-jp .lg { border-radius: 13px; box-shadow: inset 0 0 0 1px #0000000d, inset 0 1px #ffffff80; }
+.th-jp .lg.t0 { background: linear-gradient(145deg, #ffe8db, #ffd2bb); color: #a63a0c; }
+.th-jp .lg.t1 { background: linear-gradient(145deg, #e8e9ff, #d3d6ff); color: #3c3fb0; }
+.th-jp .lg.t2 { background: linear-gradient(145deg, #ddf7ea, #c2efd8); color: #0f6b46; }
+.th-jp .lg.t3 { background: linear-gradient(145deg, #fbe4f6, #f3cdeb); color: #8e1f7b; }
+.th-jp .lg.t4 { background: linear-gradient(145deg, #dff1fd, #c5e5fa); color: #0c5d8f; }
+body.dark .th-jp:not(.lite) .ui-job { background: #111114; box-shadow: 0 1px 2px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(255, 255, 255, .07); }
+body.dark .th-jp:not(.lite) .ui-search { background: rgba(22, 22, 26, .8); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .13); }
+body.dark .th-jp:not(.lite) .lg { box-shadow: inset 0 0 0 1px #ffffff0f; }
+body.dark .th-jp:not(.lite) .lg.t0 { background: linear-gradient(145deg, #3a1a0b, #26120a); color: #ffa577; }
+body.dark .th-jp:not(.lite) .lg.t1 { background: linear-gradient(145deg, #1d1f45, #15163a); color: #aab0ff; }
+body.dark .th-jp:not(.lite) .lg.t2 { background: linear-gradient(145deg, #0f2c20, #0b2018); color: #7ae0b0; }
+body.dark .th-jp:not(.lite) .lg.t3 { background: linear-gradient(145deg, #33142e, #260f22); color: #f2a8e4; }
+body.dark .th-jp:not(.lite) .lg.t4 { background: linear-gradient(145deg, #0f2738, #0b1d2a); color: #8fd0fb; }
+body.dark .th-jp:not(.lite) .ui-main { background: radial-gradient(40% 50% at 18% 0%, rgba(255, 95, 31, .2), transparent 70%), radial-gradient(36% 46% at 86% 4%, rgba(120, 95, 255, .16), transparent 70%), #08080a; }
+
+/* orbit cards for the four tools, in each tool's colours, with a real still of the app */
+.card.c-lt { background: #0b0b0d; color: #f2f2f4; box-shadow: 0 34px 50px -30px rgba(255, 124, 51, .35), inset 0 0 0 1px rgba(255, 255, 255, .1); }
+.card.c-cc { background: #f4f5fb; color: #151837; box-shadow: 0 34px 50px -34px rgba(67, 56, 202, .35), inset 0 0 0 1px #e2e5f1; }
+.card.c-jp { background: radial-gradient(70% 50% at 20% 0%, rgba(255, 122, 61, .35), transparent 70%), radial-gradient(60% 50% at 100% 10%, rgba(255, 190, 110, .4), transparent 70%), #f7f5f0; color: #15130f; box-shadow: 0 34px 50px -34px rgba(28, 24, 18, .4), inset 0 0 0 1px rgba(28, 24, 18, .08); }
+.card.c-bk { background: radial-gradient(70% 50% at 80% 0%, rgba(134, 211, 161, .14), transparent 70%), #0e1511; color: #ede7d6; box-shadow: 0 34px 50px -30px rgba(10, 30, 18, .6), inset 0 0 0 1px rgba(237, 231, 214, .12); }
+.card.c-lt .cd-k span:first-child { color: #ff7c33; }
+.card.c-cc .cd-k span:first-child { color: #4f46e5; }
+.card.c-jp .cd-k span:first-child { color: #e8551e; }
+.card.c-bk .cd-k span:first-child { color: #86d3a1; }
+.card .cd-shot { position: relative; z-index: 2; flex: 1; display: flex; align-items: center; margin: 6% -2% 6%; }
+.card .cd-shot .fit { width: 100%; border-radius: 3px; overflow: hidden; box-shadow: 0 14px 26px -14px rgba(0, 0, 0, .5); }
+.card .cd-shot .ui-win { border-radius: 14px; box-shadow: none; }
+.card.c-bk .cd-b span:first-child, .card.c-jp .cd-b span:first-child { font-family: "Instrument Serif", Georgia, serif; font-style: italic; text-transform: none; font-stretch: 100%; letter-spacing: 0; font-weight: 400; font-size: calc(var(--cw) * .11); line-height: .95; }
+.card .cd-shot .fit-in { width: 1180px !important; height: 900px !important; }
+.card .cd-shot .fit { border-radius: 4px 0 0 4px; margin-right: -7%; width: 107%; }
+.card .cd-shot { margin: 7% 0 7%; }

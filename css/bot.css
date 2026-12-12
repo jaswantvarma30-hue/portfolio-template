@@ -1,0 +1,69 @@
+/* Folio bot: pops up on the last page, bottom right */
+.pfbot { position: fixed; right: var(--pad); bottom: 54px; z-index: 80; display: flex; flex-direction: column; align-items: flex-end; pointer-events: none; font-family: var(--font); }
+.jb-btn {
+  position: relative; width: 112px; height: 124px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto;
+  transform: translate3d(0, 150%, 0) scale(.6); opacity: 0; transform-origin: 50% 100%;
+  transition: transform .9s var(--out), opacity .4s var(--ease);
+}
+.pfbot.in .jb-btn { transform: none; opacity: 1; }
+.jb-btn:hover { transform: translateY(-4px) scale(1.04); }
+.jb-btn:focus-visible { outline: 1px dashed var(--accent); outline-offset: 4px; border-radius: 50%; }
+.jb-cv { position: absolute; inset: 0; width: 100%; height: 100%; }
+.jb-fb { display: none; }
+.pfbot.no-gl .jb-cv { display: none; }
+.pfbot.no-gl .jb-fb { display: grid; place-items: center; position: absolute; left: 16px; right: 16px; top: 26px; bottom: 10px; border-radius: 50%; background: var(--fg); color: var(--bg); font-weight: 800; font-size: 20px; text-transform: uppercase; }
+
+/* the hello bubble */
+.jb-bubble {
+  margin: 0 18px 6px 0; padding: 10px 13px 9px; max-width: 220px; border-radius: 14px 14px 4px 14px;
+  background: var(--fg); color: var(--bg); font-size: 12px; line-height: 1.4; font-weight: 600; letter-spacing: .01em;
+  opacity: 0; transform: translateY(8px) scale(.96); transform-origin: 100% 100%; transition: opacity .35s var(--ease), transform .5s var(--out);
+}
+.jb-bubble.on { opacity: 1; transform: none; }
+
+/* the chat window */
+.jb-panel {
+  position: absolute; right: 0; bottom: 132px; width: min(380px, calc(100vw - 2 * var(--pad))); height: min(560px, calc(100vh - 230px)); height: min(560px, calc(100svh - 230px));
+  display: flex; flex-direction: column; overflow: hidden; border-radius: 16px; pointer-events: none;
+  background: var(--bg); color: var(--fg); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .35), 0 0 0 1px var(--line);
+  opacity: 0; transform: translateY(16px) scale(.97); transform-origin: 100% 100%; transition: opacity .3s var(--ease), transform .55s var(--out);
+}
+.pfbot.open .jb-panel { opacity: 1; transform: none; pointer-events: auto; }
+body.dark .jb-panel { background: #141415; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .7), 0 0 0 1px var(--line); }
+.jb-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 16px 16px 12px; border-bottom: 1px solid var(--line); }
+.jb-t { margin: 0 0 4px; font-size: 15px; font-weight: 800; font-stretch: 125%; text-transform: uppercase; letter-spacing: -.005em; }
+.jb-s { margin: 0; color: var(--g); }
+.jb-x { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--line); color: var(--fg); font-size: 18px; line-height: 1; cursor: pointer; }
+.jb-x:hover { background: var(--fg); color: var(--bg); }
+.jb-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 14px 6px; display: flex; flex-direction: column; gap: 8px; scrollbar-width: thin; }
+.jb-m { max-width: 86%; padding: 9px 12px 8px; border-radius: 14px; font-size: 13.5px; line-height: 1.45; font-stretch: 100%; white-space: pre-wrap; overflow-wrap: anywhere; animation: jbIn .45s var(--out) both; }
+.jb-m.bot { align-self: flex-start; border-bottom-left-radius: 4px; background: rgba(11, 11, 11, .055); }
+body.dark .jb-m.bot { background: rgba(241, 240, 236, .07); }
+.jb-m.me { align-self: flex-end; border-bottom-right-radius: 4px; background: var(--accent); color: #fff; }
+.jb-m a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: .18em; }
+body.dark .jb-m a { color: #8fa0ff; }
+.jb-m.typing { display: flex; gap: 4px; padding: 12px 13px; }
+.jb-m.typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--g); animation: jbDot 1s infinite ease-in-out; }
+.jb-m.typing i:nth-child(2) { animation-delay: .15s; } .jb-m.typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes jbDot { 0%, 80%, 100% { opacity: .3; transform: none; } 40% { opacity: 1; transform: translateY(-3px); } }
+@keyframes jbIn { from { opacity: 0; transform: translateY(6px); } }
+.jb-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 14px 10px; }
+.jb-chips:empty { padding: 0; }
+.jb-chip { padding: 7px 11px 6px; border: 1px solid var(--line); border-radius: 20px; background: none; color: var(--fg); font: inherit; font-size: 12px; font-stretch: 100%; text-align: left; cursor: pointer; transition: border-color .25s, background .25s, color .25s; animation: jbIn .45s var(--out) both; }
+.jb-chip:hover { border-color: var(--accent); color: var(--accent); }
+.jb-form { display: flex; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid var(--line); }
+.jb-in { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 20px; background: transparent; color: var(--fg); font: inherit; font-size: 13.5px; font-stretch: 100%; outline: none; }
+.jb-in:focus { border-color: var(--accent); }
+.jb-go { width: 38px; height: 38px; flex: none; border: 0; border-radius: 50%; background: var(--accent); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
+.jb-go:hover { filter: brightness(1.1); }
+
+@media (max-width: 860px) {
+  .pfbot { right: 10px; bottom: 50px; }
+  .jb-btn { width: 88px; height: 98px; }
+  .jb-panel { position: fixed; left: 10px; right: 10px; bottom: 150px; width: auto; height: min(520px, calc(100svh - 220px)); }
+  .jb-m, .jb-in { font-size: 14px; }
+  .jb-in { font-size: 16px; }   /* stops iOS zooming into the field */
+}
+@media (prefers-reduced-motion: reduce) {
+  .jb-btn, .jb-panel, .jb-bubble { transition-duration: .01s; }
+}

@@ -1,0 +1,73 @@
+/* The cursor (js/cursor.js). Mouse only: touch and reduced motion keep the system cursor.
+   The ring, dot and crosshair use a difference blend, so they read on the light page, the dark page and
+   over photos. The blue Experience page and the label pill switch to plain colours. The wrapper stays
+   free of position, opacity and transform so each part blends with the page itself. */
+html.pf-cur, html.pf-cur * { cursor: none !important; }
+html.pf-cur .tip { display: none !important; }
+
+.jc > * { position: fixed; left: 0; top: 0; z-index: 150; pointer-events: none; transition: opacity .3s var(--ease); will-change: transform; }
+.jc:not(.on) > * { opacity: 0 !important; }
+
+/* the ring */
+.jc-ring {
+  --fill: 0; --chrome: 0; --key: 0;
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+  width: 34px; height: 34px; border: 1.5px solid rgb(255 255 255 / calc(1 - var(--fill))); border-radius: 50%;
+  background: rgb(255 255 255 / var(--fill)); mix-blend-mode: difference; transform-origin: 0 0;
+  box-shadow: inset 0 calc(var(--key) * -4px) 0 rgb(255 255 255 / calc(var(--key) * .9));   /* a key cap's lip, in Toolkit */
+}
+/* the small window in Work: three dots and a title bar */
+.jc-ring::before, .jc-ring::after { content: ""; position: absolute; opacity: var(--chrome); pointer-events: none; }
+.jc-ring::before {
+  left: 5px; top: 5px; width: 15px; height: 3px;
+  background: radial-gradient(circle at 1.5px 1.5px, #fff 1.3px, transparent 1.6px) 0 0 / 5px 3px repeat-x;
+}
+.jc-ring::after { left: 0; right: 0; top: 11px; height: 1.5px; background: #fff; }
+.jc-tt { position: relative; white-space: nowrap; color: var(--bg); opacity: 0; letter-spacing: .06em; }
+
+.jc.tag .jc-ring { mix-blend-mode: normal; border-color: transparent; background: color-mix(in srgb, var(--fg) calc(var(--fill) * 100%), transparent); }
+.jc.acc .jc-ring { mix-blend-mode: normal; }
+.jc.acc.tag .jc-ring { background: color-mix(in srgb, #fff calc(var(--fill) * 100%), transparent); }
+.jc.acc .jc-tt { color: var(--accent); }
+
+/* the dot sits on the pointer */
+.jc-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #fff; mix-blend-mode: difference; }
+.jc.acc .jc-dot { mix-blend-mode: normal; }
+
+/* the moon on the orbit, and the comet tail on the blue page */
+.jc-sat { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--bg); }
+.jc.acc .jc-sat { background: #fff; box-shadow: none; }
+.jc-tr { width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: #fff; opacity: .55; mix-blend-mode: difference; }
+.jc.acc .jc-tr { mix-blend-mode: normal; }
+
+/* a ripple where you click */
+.jc-rip { width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 1px solid #fff; border-radius: 50%; mix-blend-mode: difference; opacity: 0; }
+.jc-rip.go { animation: jcRip .7s var(--out) forwards; }
+.jc.acc .jc-rip { mix-blend-mode: normal; }
+@keyframes jcRip {
+  from { transform: translate3d(var(--x), var(--y), 0) scale(.35); opacity: .9; }
+  to { transform: translate3d(var(--x), var(--y), 0) scale(1.9); opacity: 0; }
+}
+
+/* the crosshair and readout in How I work */
+.jc-x { width: 0; height: 0; opacity: 0; mix-blend-mode: difference; transition: none; }
+.jc-x i { position: absolute; background: #fff; }
+.jc-x i:nth-child(1) { left: -.75px; top: -27px; width: 1.5px; height: 8px; }
+.jc-x i:nth-child(2) { left: -.75px; top: 19px; width: 1.5px; height: 8px; }
+.jc-x i:nth-child(3) { top: -.75px; left: -27px; height: 1.5px; width: 8px; }
+.jc-x i:nth-child(4) { top: -.75px; left: 19px; height: 1.5px; width: 8px; }
+.jc-xy { color: #fff; mix-blend-mode: difference; white-space: pre; font-variant-numeric: tabular-nums; opacity: 0; transition: none; }
+
+/* the section name that slides in when you enter a section */
+.jc-sec { display: flex; overflow: hidden; color: #fff; mix-blend-mode: difference; white-space: pre; padding: 2px 0; }
+.jc-sec span { display: inline-block; transform: translate3d(0, 110%, 0); opacity: 0; transition: transform .55s var(--out), opacity .35s var(--ease); }
+.jc-sec.on span { transform: none; opacity: 1; }
+.jc.acc .jc-sec, .jc.acc .jc-xy { mix-blend-mode: normal; }
+
+/* what a click does, beside small buttons */
+.jc-side {
+  padding: 7px 10px 6px; border-radius: 20px; white-space: nowrap; color: var(--fg);
+  background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  opacity: 0; transition: opacity .25s var(--ease);
+}
+.jc-side.on { opacity: 1; }
